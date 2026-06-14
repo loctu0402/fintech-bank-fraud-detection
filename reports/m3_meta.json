@@ -1,0 +1,150 @@
+{
+  "champion_name": "LR",
+  "is_tuned": false,
+  "best_params": "default",
+  "ladder_results": [
+    {
+      "model": "LR",
+      "roc_auc": 0.5038862231580555,
+      "pr_auc": 0.5016000195553554,
+      "accuracy": 0.5047848490932209
+    },
+    {
+      "model": "LGBM",
+      "roc_auc": 0.4974061719018805,
+      "pr_auc": 0.49768260842042034,
+      "accuracy": 0.4942113364116978
+    },
+    {
+      "model": "RF",
+      "roc_auc": 0.49582826988589,
+      "pr_auc": 0.4960170260103264,
+      "accuracy": 0.4983604363247005
+    },
+    {
+      "model": "DT",
+      "roc_auc": 0.49786861362931417,
+      "pr_auc": 0.49480292873196335,
+      "accuracy": 0.4980258314930068
+    }
+  ],
+  "effort_ladder": [
+    {
+      "rung": "L0a - coin flip",
+      "pr_auc": 0.5004604843081468,
+      "roc_auc": 0.504335990218274,
+      "accuracy": 0.5027772201030583,
+      "gain_vs_prior_pp": NaN,
+      "gain_vs_naive_pp": 0.0
+    },
+    {
+      "rung": "L0b - majority class",
+      "pr_auc": 0.49615204443552163,
+      "roc_auc": 0.5,
+      "accuracy": 0.49615204443552163,
+      "gain_vs_prior_pp": -0.43,
+      "gain_vs_naive_pp": -0.43
+    },
+    {
+      "rung": "L1 - simplest default (raw + OHE, no scaler)",
+      "pr_auc": 0.4987363680630559,
+      "roc_auc": 0.5018640091152982,
+      "accuracy": 0.5003011443485244,
+      "gain_vs_prior_pp": 0.26,
+      "gain_vs_naive_pp": -0.17
+    },
+    {
+      "rung": "L2 - + StandardScaler",
+      "pr_auc": 0.5016921803586509,
+      "roc_auc": 0.5040684159009228,
+      "accuracy": 0.5051194539249146,
+      "gain_vs_prior_pp": 0.3,
+      "gain_vs_naive_pp": 0.12
+    },
+    {
+      "rung": "L3 - + engineered features",
+      "pr_auc": 0.5016000195553554,
+      "roc_auc": 0.5038862231580555,
+      "accuracy": 0.5047848490932209,
+      "gain_vs_prior_pp": -0.01,
+      "gain_vs_naive_pp": 0.11
+    },
+    {
+      "rung": "L4 - tuned",
+      "pr_auc": 0.5019735749685854,
+      "roc_auc": 0.5041198311587427,
+      "accuracy": 0.5050525329585759,
+      "gain_vs_prior_pp": 0.04,
+      "gain_vs_naive_pp": 0.15
+    }
+  ],
+  "stress_test": [
+    {
+      "C": 0.01,
+      "pr_auc_mean": 0.5029,
+      "pr_auc_std": 0.0034
+    },
+    {
+      "C": 0.1,
+      "pr_auc_mean": 0.5029,
+      "pr_auc_std": 0.0046
+    },
+    {
+      "C": 10.0,
+      "pr_auc_mean": 0.5029,
+      "pr_auc_std": 0.0049
+    },
+    {
+      "C": 1.0,
+      "pr_auc_mean": 0.5028,
+      "pr_auc_std": 0.0049
+    }
+  ],
+  "stress_spread_pp": 0.01,
+  "test_metrics": {
+    "roc_auc": 0.5003726756181874,
+    "pr_auc": 0.5073991754291811,
+    "accuracy": 0.5008295175525914
+  },
+  "naive_baselines": {
+    "coin_flip_acc": 0.4961842192580795,
+    "majority_acc": 0.5071338509522861
+  },
+  "sanity_status": "FAIL",
+  "features_num_raw": [
+    "transaction_amount_corrected",
+    "account_balance_before",
+    "account_age",
+    "demo_age",
+    "dow",
+    "dom"
+  ],
+  "features_num": [
+    "transaction_amount_corrected",
+    "account_balance_before",
+    "account_age",
+    "demo_age",
+    "dow",
+    "dom",
+    "amount_z_per_customer",
+    "balance_pct_change",
+    "txn_count_per_customer",
+    "balance_per_age_day",
+    "txn_velocity_per_age"
+  ],
+  "features_cat": [
+    "transaction_type",
+    "payment_method",
+    "transaction_device",
+    "merchant_category",
+    "ua_os",
+    "ua_browser",
+    "ua_is_mobile_or_tablet",
+    "has_demographics",
+    "demo_sex",
+    "demo_state",
+    "ip_octet1",
+    "flag_balance_overdraft",
+    "flag_balance_dirty"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "train_end": "2022-09-10",
+  "val_end": "2022-12-29",
+  "n_train": 69988,
+  "n_val": 14943,
+  "n_test": 15069,
+  "adversarial_auc": 0.5038,
+  "leakage_audit": [
+    {
+      "column": "account_balance_after",
+      "risk": "Deterministic linear combo of before + amount (identity holds 99.9%)",
+      "verdict": "DROP raw; derive balance_pct_change = amount / before"
+    },
+    {
+      "column": "account_balance_after_corrected",
+      "risk": "Same issue as the raw `_after` column (after the sign-typo fix)",
+      "verdict": "DROP raw; use the derived column"
+    },
+    {
+      "column": "transaction_id",
+      "risk": "Identifier (100k unique = one row per ID); no generalizable signal",
+      "verdict": "DROP; never enters the model"
+    },
+    {
+      "column": "ip_address",
+      "risk": "100k unique - tree models could memorize a 1-1 IP → is_fraud map",
+      "verdict": "DROP raw; keep ip_octet1 (222 unique) as region proxy"
+    },
+    {
+      "column": "user_agent_raw",
+      "risk": "78k unique - same memorization risk",
+      "verdict": "DROP raw; keep ua_os / ua_browser / ua_is_mobile_or_tablet"
+    }
+  ]
+}

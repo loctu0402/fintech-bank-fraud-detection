@@ -1,0 +1,29 @@
+{
+  "test_metrics": {
+    "pr_auc": 0.5073991754291811,
+    "roc_auc": 0.5003726756181874,
+    "brier": 0.25051779282263287
+  },
+  "tier_breakdown": [
+    {
+      "tier": "low",
+      "n": 7563,
+      "observed_fraud_rate": 0.5062805764908105,
+      "mean_proba": 0.48283406911924864,
+      "pct_of_test": 50.19
+    },
+    {
+      "tier": "medium",
+      "n": 7506,
+      "observed_fraud_rate": 0.5079936051159073,
+      "mean_proba": 0.5166464573983308,
+      "pct_of_test": 49.81
+    }
+  ],
+  "chosen_threshold": 0.25,
+  "cost_assumption": {
+    "C_FN": 10.0,
+    "C_FP": 1.0,
+    "ratio": 10.0
+  }
+}

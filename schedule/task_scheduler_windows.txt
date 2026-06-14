@@ -1,0 +1,29 @@
+Windows Task Scheduler - daily fraud pipeline
+
+Replace <REPO_ROOT> with the absolute path to your cloned copy of
+fintech-bank-fraud-detection (e.g. C:\projects\fintech-bank-fraud-detection).
+
+CLI command (one-shot create):
+
+  schtasks /Create /TN "Fraud Detection Daily" /TR "powershell.exe -NoProfile -Command \"cd <REPO_ROOT>; .venv\Scripts\Activate.ps1; python pipeline\run_daily.py | Out-File -Append logs\daily.log\"" /SC DAILY /ST 02:00
+
+Or via UI (taskschd.msc):
+
+  1. Action -> Create Task...
+  2. General tab:
+     - Name: "Fraud Detection Daily"
+     - Run whether user is logged on or not: yes
+  3. Triggers tab -> New...
+     - Daily, recurrence 1 day, start 02:00 AM
+  4. Actions tab -> New...
+     - Program/script: <REPO_ROOT>\.venv\Scripts\python.exe
+     - Arguments: pipeline\run_daily.py
+     - Start in: <REPO_ROOT>
+  5. Conditions -> un-check "Start only on AC power" if needed
+  6. Settings -> "Stop task if runs longer than 1 hour"
+
+Test manually first:
+
+  cd <REPO_ROOT>
+  .venv\Scripts\Activate.ps1
+  python pipeline\run_daily.py

@@ -1,0 +1,8 @@
+,pair,n_unique_combo,cramers_v,p_value,verdict
+4,ua_os × ua_browser,18,0.01749,0.0224,negligible
+2,transaction_type × ua_os,24,0.01532,0.434,negligible
+0,transaction_type × payment_method,12,0.0141,0.047,negligible
+1,transaction_type × transaction_device,12,0.01105,0.3479,negligible
+6,transaction_type × merchant_category,9,0.00883,0.4537,negligible
+3,payment_method × transaction_device,9,0.00765,0.6639,negligible
+5,transaction_device × ua_is_mobile_or_tablet,6,0.00396,0.9047,negligible

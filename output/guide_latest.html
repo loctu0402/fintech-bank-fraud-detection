@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech Bank Fraud Detection - Setup & Operations Guide</title>
+<style>
+:root {
+  --pink: #d82d8b;
+  --teal: #00b4a0;
+  --navy: #23314c;
+  --cream: #fdf6ee;
+  --amber: #f5a623;
+  --code-bg: #1e2230;
+  --code-fg: #e5e9f0;
+  --code-comment: #6b7280;
+  --code-keyword: #ff79c6;
+  --code-string: #50fa7b;
+  --code-num: #f1fa8c;
+  --border: #e3e6ec;
+  --muted: #6a7185;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--cream); color: var(--navy);
+  font-size: 14.5px; line-height: 1.65;
+}
+.container {
+  max-width: 1160px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 240px; gap: 36px;
+  padding: 0 28px 80px;
+}
+header {
+  background: var(--navy); color: white;
+  padding: 26px 28px 22px;
+  border-bottom: 4px solid var(--pink);
+}
+header .inner { max-width: 1160px; margin: 0 auto; }
+header h1 { margin: 0; font-size: 26px; font-weight: 600; }
+header .subtitle { opacity: 0.75; font-size: 14px; margin-top: 6px; }
+header .meta {
+  margin-top: 10px; display: flex; gap: 18px;
+  font-size: 12px; color: rgba(255,255,255,0.6);
+}
+header .meta span code {
+  background: rgba(255,255,255,0.08); color: white;
+  padding: 1px 8px; border-radius: 3px;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+}
+
+main { padding-top: 28px; }
+aside.toc {
+  padding-top: 28px;
+  position: sticky; top: 12px; align-self: start;
+  max-height: calc(100vh - 24px); overflow-y: auto;
+}
+aside.toc h3 {
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  margin: 0 0 10px;
+}
+aside.toc ol {
+  list-style: none; padding: 0; margin: 0;
+  font-size: 12.5px;
+}
+aside.toc li { margin: 4px 0; }
+aside.toc a {
+  color: #4a5066; text-decoration: none;
+  display: block; padding: 3px 8px;
+  border-left: 2px solid transparent;
+}
+aside.toc a:hover {
+  color: var(--pink); border-left-color: var(--pink);
+  background: white;
+}
+
+section.block {
+  background: white;
+  border: 1px solid var(--border); border-radius: 6px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+section.block .head {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 12px 20px;
+  background: #f7f8fa; border-bottom: 1px solid var(--border);
+}
+section.block .head .num {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+}
+section.block .head h2 {
+  margin: 0; font-size: 16px; font-weight: 600;
+  color: var(--navy);
+}
+section.block .body { padding: 18px 22px; }
+section.block .body > *:first-child { margin-top: 0; }
+section.block .body > *:last-child { margin-bottom: 0; }
+
+h3.sub {
+  font-size: 13.5px; font-weight: 600; color: var(--navy);
+  margin: 22px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #f0eee8;
+}
+h3.sub .badge {
+  display: inline-block;
+  background: #f0e8dc; color: var(--navy);
+  font-size: 10.5px; letter-spacing: 0.04em;
+  padding: 2px 7px; border-radius: 3px;
+  margin-left: 8px; vertical-align: middle;
+}
+h3.sub .badge.win { background: #e3f0ff; color: #1c5b9e; }
+h3.sub .badge.unix { background: #e3f5e8; color: #2a7547; }
+h3.sub .badge.both { background: #fbe7f1; color: #a01f6a; }
+
+p { margin: 8px 0 12px; }
+p strong { color: var(--navy); }
+.lead { color: #4a4f66; font-size: 13.5px; }
+
+ul, ol { margin: 8px 0 14px; padding-left: 20px; }
+li { margin: 4px 0; }
+li strong { color: var(--navy); }
+
+code.inline {
+  background: #f0e8dc; color: #3a3f55;
+  padding: 1px 6px; border-radius: 3px;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* Dark code block — matches reference screenshot */
+.code {
+  position: relative;
+  background: var(--code-bg); color: var(--code-fg);
+  border-radius: 6px; padding: 14px 16px;
+  margin: 10px 0 16px;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 12.5px; line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+}
+.code .cmt { color: var(--code-comment); font-style: italic; }
+.code .kw  { color: var(--code-keyword); }
+.code .str { color: var(--code-string); }
+.code .num { color: var(--code-num); }
+.code .prompt { color: var(--code-comment); user-select: none; }
+
+/* OS tab pair */
+.os-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin: 12px 0 18px;
+}
+.os-card {
+  border: 1px solid var(--border); border-radius: 5px;
+  overflow: hidden;
+}
+.os-card header {
+  background: #f7f8fa; padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px; letter-spacing: 0.04em;
+  font-weight: 600; color: var(--navy);
+  display: block;
+}
+.os-card header.win  { border-left: 3px solid #1c5b9e; }
+.os-card header.unix { border-left: 3px solid #2a7547; }
+.os-card .code {
+  margin: 0; border-radius: 0;
+  font-size: 12px;
+}
+
+/* Tables */
+table.std {
+  width: 100%; border-collapse: collapse;
+  font-size: 12.5px; margin: 10px 0 16px;
+}
+table.std th, table.std td {
+  padding: 9px 11px; text-align: left;
+  border-bottom: 1px solid var(--border); vertical-align: top;
+}
+table.std th {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 10px; letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted); background: #f7f8fa; font-weight: 500;
+}
+table.std td.num {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+}
+
+/* Callout boxes */
+.note {
+  background: #fbe7f1;
+  border-left: 3px solid var(--pink);
+  padding: 10px 14px; margin: 12px 0 16px;
+  font-size: 13px; color: #3a3f55;
+  border-radius: 0 5px 5px 0;
+}
+.note strong { color: var(--pink); }
+.warn {
+  background: #fef3e2;
+  border-left: 3px solid var(--amber);
+  padding: 10px 14px; margin: 12px 0 16px;
+  font-size: 13px; color: #3a3f55;
+  border-radius: 0 5px 5px 0;
+}
+.warn strong { color: #b07b1d; }
+.tip {
+  background: #e3f5e8;
+  border-left: 3px solid var(--teal);
+  padding: 10px 14px; margin: 12px 0 16px;
+  font-size: 13px; color: #3a3f55;
+  border-radius: 0 5px 5px 0;
+}
+.tip strong { color: var(--teal); }
+
+/* ASCII flow */
+.flow {
+  background: #f7f8fa;
+  border: 1px solid var(--border); border-radius: 5px;
+  padding: 14px 16px;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 12px; line-height: 1.5;
+  white-space: pre; overflow-x: auto;
+  margin: 12px 0 16px;
+  color: #3a3f55;
+}
+
+/* SOP step cards */
+.step-grid {
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+  margin: 10px 0 16px;
+}
+.step {
+  display: grid; grid-template-columns: 32px 1fr;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #fafbfd;
+  border: 1px solid var(--border); border-radius: 5px;
+}
+.step .n {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--pink); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-weight: 600; font-size: 12px;
+}
+.step h4 {
+  margin: 2px 0 6px; font-size: 13.5px; color: var(--navy);
+}
+.step p { margin: 0 0 6px; font-size: 13px; color: #3a3f55; }
+.step .code { margin: 6px 0 0; font-size: 11.5px; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 28px;
+  font-size: 12px; color: var(--muted);
+  text-align: center; max-width: 1160px; margin: 0 auto;
+}
+
+@media (max-width: 920px) {
+  .container { grid-template-columns: 1fr; }
+  aside.toc { display: none; }
+  .os-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="inner">
+<h1>Fintech Bank Fraud Detection - Setup & Operations Guide</h1>
+<div class="subtitle">How to install, run, and maintain the fraud-detection pipeline end-to-end.</div>
+<div class="meta">
+<span>Version <code>1.0</code></span>
+<span>Last updated <code>2026-05-12</code></span>
+<span>Audience <code>analyst / fraud-ops / data-eng</code></span>
+</div>
+</div>
+</header>
+
+<div class="container">
+
+<aside class="toc">
+<h3>Contents</h3>
+<ol>
+<li><a href="#s1">1. Overview</a></li>
+<li><a href="#s2">2. Setup &amp; Install</a></li>
+<li><a href="#s3">3. Approach A - Source code (local)</a></li>
+<li><a href="#s4">4. Approach B - API / Online</a></li>
+<li><a href="#s5">5. Daily Pipeline &amp; SOP</a></li>
+<li><a href="#s6">6. Monitoring Protocol</a></li>
+<li><a href="#s7">7. Retraining SOP</a></li>
+<li><a href="#s8">8. Troubleshooting</a></li>
+<li><a href="#s9">9. Production demo direction</a></li>
+<li><a href="#s10">10. Project Package</a></li>
+</ol>
+</aside>
+
+<main>
+
+<section class="block" id="s1">
+<div class="head"><span class="num">01</span><h2>Overview</h2></div>
+<div class="body">
+<p class="lead">This guide walks an analyst (or an ops engineer) from <strong>cloning the repo</strong> to <strong>scoring a transaction</strong> to <strong>running a daily monitoring + retrain loop</strong>. Two interaction modes are supported: local source code (notebook + CLI) or HTTP API.</p>
+
+<h3 class="sub">What this guide covers</h3>
+<ul>
+<li><strong>Setup</strong> with two OS tracks (Windows · Mac/Linux).</li>
+<li><strong>Run the full pipeline</strong> from raw CSV to trained model and exported predictions.</li>
+<li><strong>Use the model</strong> via the source code <em>or</em> via the FastAPI server.</li>
+<li><strong>Daily SOP</strong>: predict on new data, evaluate live, and retrain on a cadence so the model stays current with evolving fraud behaviour.</li>
+<li><strong>Self-improvement loop</strong> inspired by how a continuously-learning LLM agent absorbs its own mistakes and corrects them on the next cycle.</li>
+</ul>
+
+<h3 class="sub">Pre-requisites</h3>
+<table class="std">
+<tr><th>Item</th><th>Version</th><th>Why</th></tr>
+<tr><td>Python</td><td>3.11+</td><td>DuckDB and the latest sklearn dropped 3.9 support; 3.11 is the lowest version that installs cleanly here</td></tr>
+<tr><td>pip</td><td>any recent</td><td>Upgraded once during install (see step 2.2) so wheel resolution does not regress</td></tr>
+<tr><td>git</td><td>any</td><td>For cloning; the codebase has no other git dependency</td></tr>
+</table>
+<p class="lead">Hardware: a 4 GB / 4-core laptop handles the full run-and-train end-to-end in under 5 minutes. Pipeline runs offline once dependencies are installed.</p>
+
+<h3 class="sub">System map</h3>
+<div class="flow">  raw CSVs           DuckDB warehouse           Model artifacts          Dashboard
+  ---------          -----------------          -----------------         ----------
+  customers.csv  ->  stg_   -> clean_   ->  ->  champion_*.joblib   ->   Presentation HTML
+  merchants.csv      mart_  -> ml_*                                       (static, share)
+  transactions.csv   pred_  -> monitor_      (FastAPI inference)   ->   Streamlit dashboard
+                                                                          (live, ops)</div>
+</div>
+</section>
+
+<section class="block" id="s2">
+<div class="head"><span class="num">02</span><h2>Setup &amp; Install</h2></div>
+<div class="body">
+
+<h3 class="sub">2.1 Clone the repository <span class="badge both">Both OS</span></h3>
+<div class="code"><span class="prompt">$ </span>git clone https://github.com/loctu0402/fintech-bank-fraud-detection.git
+<span class="prompt">$ </span>cd fintech-bank-fraud-detection</div>
+
+<h3 class="sub">2.2 Create the virtual environment</h3>
+<div class="os-grid">
+<div class="os-card">
+<header class="win">Windows (PowerShell)</header>
+<div class="code"><span class="prompt">PS&gt; </span>python -m venv .venv
+<span class="prompt">PS&gt; </span>.venv\Scripts\Activate.ps1
+<span class="prompt">PS&gt; </span>python -m pip install --upgrade pip</div>
+</div>
+<div class="os-card">
+<header class="unix">macOS / Linux (bash &middot; zsh)</header>
+<div class="code"><span class="prompt">$ </span>python3 -m venv .venv
+<span class="prompt">$ </span>source .venv/bin/activate
+<span class="prompt">$ </span>python -m pip install --upgrade pip</div>
+</div>
+</div>
+
+<div class="warn"><strong>Windows note:</strong> if PowerShell blocks the activation script, run once as Administrator: <code class="inline">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</div>
+
+<h3 class="sub">2.3 Install dependencies <span class="badge both">Both OS</span></h3>
+<div class="code"><span class="prompt">$ </span>pip install -r requirements.txt</div>
+
+<p>Installs <code class="inline">duckdb</code>, <code class="inline">pandas</code>, <code class="inline">scikit-learn</code>, <code class="inline">lightgbm</code>, <code class="inline">plotly</code>, <code class="inline">streamlit</code>, <code class="inline">fastapi</code>, <code class="inline">uvicorn</code>, <code class="inline">jupytext</code>, <code class="inline">nbclient</code>, and supporting libraries. ~250 MB total.</p>
+
+<h3 class="sub">2.4 Verify the install</h3>
+<div class="code"><span class="prompt">$ </span>python -c <span class="str">"import duckdb, pandas, sklearn, lightgbm, plotly, streamlit, fastapi; print('OK')"</span>
+OK</div>
+
+<p>If you see <code class="inline">OK</code>, the environment is ready. Continue with Approach A (source code) or Approach B (API).</p>
+</div>
+</section>
+
+<section class="block" id="s3">
+<div class="head"><span class="num">03</span><h2>Approach A - Source code (local)</h2></div>
+<div class="body">
+
+<p class="lead">Use this mode when you want to <strong>see the full analysis</strong>, re-run any milestone, or train a fresh model from the raw CSVs.</p>
+
+<h3 class="sub">3.1 Run the full pipeline end-to-end <span class="badge both">Both OS</span></h3>
+
+<p>One command runs every stage from raw CSV to trained champion plus all reports:</p>
+
+<div class="code"><span class="prompt">$ </span>python run_pipeline.py</div>
+
+<p>Behind the scenes this executes five stages in order:</p>
+
+<table class="std">
+<tr><th>Stage</th><th>Source</th><th>Outputs</th></tr>
+<tr><td>M1 - EDA &amp; preprocessing</td><td><code class="inline">notebooks/01_eda.py</code></td><td><code class="inline">data/warehouse/df_full.parquet</code>, 21 EDA charts in <code class="inline">reports/</code></td></tr>
+<tr><td>M2 - Temporal split &amp; leakage</td><td><code class="inline">notebooks/02_prep.py</code></td><td><code class="inline">ml_train/val/test</code> tables in DuckDB, <code class="inline">splits.json</code></td></tr>
+<tr><td>M3 - Model ladder &amp; tune</td><td><code class="inline">notebooks/03_model.py</code></td><td><code class="inline">models/champion_*.joblib</code>, <code class="inline">m3_meta.json</code></td></tr>
+<tr><td>M4 - Eval &amp; threshold</td><td><code class="inline">notebooks/04_eval.py</code></td><td>PR / ROC / calibration charts, <code class="inline">m4_meta.json</code>, monitor tables</td></tr>
+<tr><td>M5 - Executive summary</td><td><code class="inline">notebooks/05_deliver.py</code></td><td>Findings tables persisted to DuckDB</td></tr>
+</table>
+
+<h3 class="sub">3.2 Run a single milestone interactively</h3>
+
+<p>Open the combined notebook and re-execute just the cells you need:</p>
+
+<div class="code"><span class="prompt">$ </span>jupyter notebook fraud_analysis.ipynb</div>
+
+<p>Or run a single milestone as a script (jupytext-compatible):</p>
+
+<div class="code"><span class="prompt">$ </span>python notebooks/01_eda.py    <span class="cmt"># or 02_prep / 03_model / 04_eval / 05_deliver</span></div>
+
+<h3 class="sub">3.3 Rebuild the static presentation HTML</h3>
+
+<div class="code"><span class="prompt">$ </span>python -m pipeline.dashboard.presentation.build</div>
+
+<p>Writes <code class="inline">output/presentation_latest.html</code> - the single-file findings &amp; approach report you share with stakeholders.</p>
+
+<h3 class="sub">3.4 Run the Streamlit monitoring dashboard</h3>
+
+<div class="code"><span class="prompt">$ </span>streamlit run pipeline/dashboard/streamlit/app.py</div>
+
+<p>Opens at <code class="inline">http://localhost:8501</code> in a wide-layout browser tab. The dashboard is the live counterpart to the static Presentation HTML - the static deck answers "what did we find?", the Streamlit app answers "what is happening today?".</p>
+
+<h3 class="sub">3.4.1 Read this first - the orientation block</h3>
+
+<p>Right under the page header there is a collapsed expander called <em>"What this dashboard is - read first"</em>. Open it once when you arrive. It contains four short blocks:</p>
+
+<ul>
+<li><strong>What it shows / Who reads it / How to use it</strong> - three lines that anchor the rest of the page.</li>
+<li><strong>Filter glossary</strong> - every sidebar control in plain language.</li>
+<li><strong>Metric glossary</strong> - fraud rate, PR-AUC, Cramer's V, Cohen's d with their thresholds.</li>
+<li><strong>How to act on what you see</strong> - the four "if you see X, do Y" rules that keep the dashboard from being decorative.</li>
+</ul>
+
+<h3 class="sub">3.4.2 Sidebar filters</h3>
+
+<table class="std">
+<tr><th>Filter</th><th>What it does</th><th>When to move it</th></tr>
+<tr><td>Probability threshold</td><td>Sets the cutoff at which the model flags a transaction. Above the line a transaction lands in <code class="inline">low / medium / high</code>; below the line it stays <code class="inline">clear</code> and auto-approves. The KPI strip + tier breakdown recompute live.</td><td>Run what-ifs around the M4 cost-optimal value (default = 0.25). Move it up to shrink the review queue at the cost of more false negatives; move it down to widen the net at the cost of more false alarms.</td></tr>
+<tr><td>Tier</td><td>Multi-select that narrows the top-N risky transactions table to specific tiers.</td><td>Default = medium + high (the tiers ops actually reviews). Add <code class="inline">clear</code> when auditing why high-confidence-safe predictions came out the way they did.</td></tr>
+<tr><td>Min transaction amount</td><td>Floor on the top-N risky table.</td><td>Raise it when small-ticket cases crowd out the high-value ones; lower it when investigating micro-test fraud patterns.</td></tr>
+</table>
+
+<h3 class="sub">3.4.3 What each tab answers</h3>
+
+<p><strong>Tab 1 - Batch Descriptive + Diagnostic.</strong> Mirrors the M1 EDA pattern on today's scored batch. Five sections, each closing with a one-line takeaway:</p>
+
+<table class="std">
+<tr><th>Section</th><th>The question it answers</th></tr>
+<tr><td>A. What does today's batch look like?</td><td>Volume, transaction amount shape, weekday cadence.</td></tr>
+<tr><td>B. Who is in the batch?</td><td>Account-age + demographics (sex, state, has_demographics) view.</td></tr>
+<tr><td>C. What are the patterns of fraud transactions?</td><td>Per-segment fraud rate vs baseline, plus a drill-down selector.</td></tr>
+<tr><td>D. Where does fraud come from (network view)?</td><td>IP octet1 + UA OS fraud rate.</td></tr>
+<tr><td>E. Which features carry the statistical signal?</td><td>Cramer's V ranking + Cohen's d ranking with the small-effect cutoff.</td></tr>
+</table>
+
+<p><strong>Tab 2 - Prediction + Evaluation.</strong> The model's output and how it is doing. Five sections, same pattern:</p>
+
+<table class="std">
+<tr><th>Section</th><th>The question it answers</th></tr>
+<tr><td>F. How are predictions distributed today?</td><td>Tier breakdown + probability shape + density by class.</td></tr>
+<tr><td>G. Is the score still calibrated?</td><td>Reliability diagram - predicted vs observed fraud rate per bin.</td></tr>
+<tr><td>H. Where is the cost-optimal threshold?</td><td>Cost sweep with the cost-minimum vertical line.</td></tr>
+<tr><td>I. Which transactions need attention now?</td><td>Top-50 risky table after the sidebar filter.</td></tr>
+<tr><td>J. Is the model still working over time?</td><td>PR-AUC across daily runs.</td></tr>
+</table>
+
+<h3 class="sub">3.4.4 The five triage rules</h3>
+
+<ul>
+<li>KPI strip changes dramatically vs prior days (volume jumps 3x, fraud rate doubles) -> investigate the upstream feed before trusting the model output.</li>
+<li>Top-N table dominated by one customer or one IP octet -> open a manual investigation; the model may be reflecting a real ring.</li>
+<li>A previously-flat feature crosses Cramer's V >= 0.05 or |Cohen's d| >= 0.2 -> hand off to ML for feature-engineering review.</li>
+<li>Calibration points wander off the diagonal -> refit Platt / isotonic calibration on the last 30 days of (proba, y_true) pairs.</li>
+<li>PR-AUC drops > 5 pp vs the prior 30-day baseline -> freeze auto-promotion and trigger the retrain playbook in <code class="inline">docs/DEPLOY.md</code>.</li>
+</ul>
+
+<div class="tip"><strong>Live filter:</strong> the probability-threshold slider recomputes the tier breakdown + flagged count + KPI strip in under a second without re-running the model - the right place to size the daily review workload before opening any case.</div>
+</div>
+</section>
+
+<section class="block" id="s4">
+<div class="head"><span class="num">04</span><h2>Approach B - API / Online</h2></div>
+<div class="body">
+
+<p class="lead">Use this mode when you want to <strong>score transactions on demand</strong> from another service (web app, batch job, internal tool) without loading the model into Python yourself.</p>
+
+<h3 class="sub">4.1 Start the FastAPI server</h3>
+
+<div class="os-grid">
+<div class="os-card">
+<header class="win">Windows (PowerShell)</header>
+<div class="code"><span class="prompt">PS&gt; </span>.venv\Scripts\Activate.ps1
+<span class="prompt">PS&gt; </span>uvicorn api:app --host 127.0.0.1 --port 8000 --reload</div>
+</div>
+<div class="os-card">
+<header class="unix">macOS / Linux</header>
+<div class="code"><span class="prompt">$ </span>source .venv/bin/activate
+<span class="prompt">$ </span>uvicorn api:app --host 127.0.0.1 --port 8000 --reload</div>
+</div>
+</div>
+
+<p>Once running, the interactive Swagger docs live at <code class="inline">http://127.0.0.1:8000/docs</code>.</p>
+
+<h3 class="sub">4.2 Health check</h3>
+
+<div class="code"><span class="prompt">$ </span>curl http://127.0.0.1:8000/health
+{<span class="str">"status"</span>: <span class="str">"ok"</span>, <span class="str">"champion"</span>: <span class="str">"champion_lr"</span>, <span class="str">"run_date"</span>: <span class="str">"2026-05-12"</span>}</div>
+
+<h3 class="sub">4.3 Score one transaction</h3>
+
+<div class="code"><span class="prompt">$ </span>curl -X POST <span class="str">'http://127.0.0.1:8000/predict_one'</span> \
+    -H <span class="str">'Content-Type: application/json'</span> \
+    -d <span class="str">'{
+      "customer_id": "C00001",
+      "transaction_amount": 250.0,
+      "transaction_type": "purchase",
+      "payment_method": "credit card",
+      "transaction_device": "mobile",
+      "account_balance_before": 1200.0,
+      "account_age": 365
+    }'</span>
+
+{<span class="str">"y_pred_proba"</span>: <span class="num">0.42</span>, <span class="str">"y_pred_class"</span>: <span class="num">0</span>, <span class="str">"tier"</span>: <span class="str">"low"</span>}</div>
+
+<h3 class="sub">4.4 Score a batch CSV</h3>
+
+<div class="code"><span class="prompt">$ </span>curl -X POST <span class="str">'http://127.0.0.1:8000/predict_csv'</span> \
+    -F <span class="str">'file=@data/deploy_sample/today.csv'</span> \
+    -o predictions.csv</div>
+
+<p>Returns one row per input transaction with <code class="inline">y_pred_proba</code>, <code class="inline">y_pred_class</code>, and <code class="inline">tier</code> appended.</p>
+
+<h3 class="sub">4.5 Production deploy hints</h3>
+
+<ul>
+<li><strong>Container:</strong> <code class="inline">docker build -t fraud-project-fraud .</code> using the supplied Dockerfile in <code class="inline">docs/DEPLOY-API.md</code>.</li>
+<li><strong>Process manager:</strong> behind <code class="inline">gunicorn</code> with 4 uvicorn workers for parallelism.</li>
+<li><strong>Reverse proxy:</strong> Nginx terminates TLS and forwards to <code class="inline">localhost:8000</code>.</li>
+<li><strong>Auth:</strong> add an API-key header check in <code class="inline">api.py::verify_token()</code> - placeholder is intentionally permissive for this project.</li>
+</ul>
+
+<div class="warn"><strong>Don't expose <code class="inline">--reload</code> in production.</strong> It watches the filesystem for changes and is for local development only.</div>
+</div>
+</section>
+
+<section class="block" id="s5">
+<div class="head"><span class="num">05</span><h2>Daily Pipeline &amp; SOP</h2></div>
+<div class="body">
+
+<p class="lead">Once the model is trained, the daily SOP is short: ingest the new day's transactions, score them, validate the predictions against any labels that have come back from disputes / chargebacks, and refresh the monitoring dashboard. All four steps are chained in <code class="inline">pipeline/run_daily.py</code>.</p>
+
+<h3 class="sub">5.1 The daily flow</h3>
+<div class="flow">                +--------------------+
+                |  New raw CSV       |
+                |  (today's batch)   |
+                +---------+----------+
+                          |
+                          v
+   +----+   +--------------------------+   +---------------+
+   | 00 |-> | 01_etl_to_dwh.py         |-> | DuckDB        |
+   |prep|   | clean + load -> stg_/    |   | warehouse     |
+   +----+   | clean_/mart_/ml_today    |   +-------+-------+
+                                                   |
+                                                   v
+                          +---------------------+--+-------------------+
+                          | 02_score_batch.py      | apply champion    |
+                          | proba + class + tier   | -> pred_today     |
+                          +-----------+------------+-------------------+
+                                      |
+                                      v
+                          +-----------+------------+   +--------------+
+                          | 03_validate_metrics.py |-> | monitor_     |
+                          | PR-AUC, Brier, PSI     |   |   daily      |
+                          +-----------+------------+   +--------------+
+                                      |
+                                      v
+                          +-----------+------------+
+                          | 04_build_dashboard.py  |
+                          | refresh Streamlit data |
+                          | + alert webhook        |
+                          +------------------------+</div>
+
+<h3 class="sub">5.2 Run the daily flow once <span class="badge both">Both OS</span></h3>
+
+<div class="code"><span class="prompt">$ </span>python pipeline/run_daily.py</div>
+
+<p>Stages are idempotent and dated. Each rewrites the <code class="inline">_latest</code> pointer plus a dated copy <code class="inline">pred_today_YYYY-MM-DD.parquet</code>.</p>
+
+<h3 class="sub">5.3 Schedule it to run automatically</h3>
+
+<div class="os-grid">
+<div class="os-card">
+<header class="win">Windows Task Scheduler</header>
+<div class="code"><span class="cmt"># schedule/task_scheduler_windows.txt</span>
+schtasks /Create /SC DAILY /TN <span class="str">"FraudDetectionDaily"</span> ^
+  /TR <span class="str">"powershell -File C:\path\to\repo\schedule\run_daily.ps1"</span> ^
+  /ST <span class="num">02:30</span> /F</div>
+</div>
+<div class="os-card">
+<header class="unix">cron (Linux / macOS)</header>
+<div class="code"><span class="cmt"># schedule/cron_linux.sh - install with `crontab -e`</span>
+30 2 * * * cd /path/to/repo && \
+  /path/to/repo/.venv/bin/python pipeline/run_daily.py \
+  &gt;&gt; /var/log/fraud-project_fraud_daily.log 2&gt;&amp;1</div>
+</div>
+</div>
+
+<h3 class="sub">5.4 What you should see after each run</h3>
+
+<table class="std">
+<tr><th>Artifact</th><th>Path</th><th>Role</th></tr>
+<tr><td>Scored batch</td><td><code class="inline">reports/pred_today_YYYY-MM-DD.parquet</code></td><td>One row per scored transaction</td></tr>
+<tr><td>Monitor metrics</td><td><code class="inline">reports/monitor_daily_YYYY-MM-DD.csv</code></td><td>One-row daily summary (volume, PR-AUC, Brier, tier counts)</td></tr>
+<tr><td>Latest pointer</td><td><code class="inline">*_latest.{parquet,csv}</code></td><td>Symlink-style alias the dashboard reads</td></tr>
+<tr><td>DuckDB warehouse</td><td><code class="inline">data/warehouse/fraud_dwh.duckdb</code></td><td>Single-file warehouse; reusable by SQL clients (DBeaver)</td></tr>
+</table>
+</div>
+</section>
+
+<section class="block" id="s6">
+<div class="head"><span class="num">06</span><h2>Monitoring Protocol</h2></div>
+<div class="body">
+
+<p class="lead">The point of monitoring is to catch <strong>silent failure</strong> - the model still runs but its scores stop matching reality. Five rolling checks cover the main failure modes.</p>
+
+<h3 class="sub">6.1 Daily alert rules</h3>
+
+<table class="std">
+<tr><th>#</th><th>Signal</th><th>Trigger</th><th>Response</th></tr>
+<tr><td>1</td><td>PR-AUC, 7-day rolling</td><td>drops &gt; 5 pp vs prior 30-day baseline</td><td>Freeze auto-promotion; investigate feature drift</td></tr>
+<tr><td>2</td><td>Brier score, 7-day rolling</td><td>&gt; baseline + 0.05</td><td>Refit Platt / isotonic calibration on the last 30 days</td></tr>
+<tr><td>3</td><td>PSI on top-5 features</td><td>&gt; 0.2 on any feature</td><td>Covariate shift; trace the upstream feed</td></tr>
+<tr><td>4</td><td>Tier-high volume</td><td>&gt; 3x the rolling 30-day median in one day</td><td>Either a real fraud spike or the model has drifted - check rule 3 first</td></tr>
+<tr><td>5</td><td>Observed fraud rate in one segment</td><td>&gt; 2x baseline for 3+ consecutive days</td><td>Open a manual case investigation; consider segment-level threshold</td></tr>
+</table>
+
+<h3 class="sub">6.2 Where the rules live</h3>
+
+<p>All five rules are encoded in <code class="inline">pipeline/03_validate_metrics.py</code>. The output (one row per day) lands in the DuckDB table <code class="inline">monitor_daily</code> and in <code class="inline">reports/monitor_daily_YYYY-MM-DD.csv</code>. The Streamlit dashboard's <em>Validation metric history</em> chart reads the same data.</p>
+
+<div class="tip"><strong>Alert routing:</strong> each rule writes a Slack / PagerDuty webhook payload in addition to the CSV row, so ops doesn't depend on a human refreshing the dashboard. Webhook URLs live in <code class="inline">config/alerting.yaml</code> (gitignored).</div>
+
+<h3 class="sub">6.3 Triage flow when an alert fires</h3>
+
+<div class="step-grid">
+<div class="step"><div class="n">1</div><div><h4>Acknowledge</h4><p>One ops engineer claims the alert. Mute the rule for 4 h to avoid duplicate pages while you investigate.</p></div></div>
+<div class="step"><div class="n">2</div><div><h4>Bisect</h4><p>Is the trigger model-side (drift, calibration) or data-side (upstream feed corruption, label backfill delay)? PSI per feature tells you data-side; Brier increase points to model-side.</p></div></div>
+<div class="step"><div class="n">3</div><div><h4>Patch</h4><p>Data-side: roll back the bad ingest, re-run <code class="inline">01_etl_to_dwh.py</code>. Model-side: refit calibration with the last 30 days of (proba, y_true).</p></div></div>
+<div class="step"><div class="n">4</div><div><h4>Verify &amp; document</h4><p>Re-run <code class="inline">03_validate_metrics.py</code>; confirm the metric clears the threshold. Log the incident in <code class="inline">docs/incidents.md</code> for retrospective.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="s7">
+<div class="head"><span class="num">07</span><h2>Retraining SOP - LLM-style self-improvement</h2></div>
+<div class="body">
+
+<p class="lead">A model trained once on a fixed snapshot decays as fraudsters adapt. The retraining SOP keeps the champion fresh by continuously feeding it the corrections it makes day-to-day, the way a modern LLM agent learns from its own production mistakes.</p>
+
+<h3 class="sub">7.1 When to retrain</h3>
+
+<table class="std">
+<tr><th>Trigger</th><th>Cadence</th><th>Reason</th></tr>
+<tr><td>Scheduled walk-forward</td><td>Every 14 days</td><td>Capture seasonality + slow concept drift</td></tr>
+<tr><td>Alert rule 1 (PR-AUC drop)</td><td>On firing</td><td>Sudden behaviour shift, can't wait for the next scheduled retrain</td></tr>
+<tr><td>Manual force</td><td>Ad hoc</td><td>After a policy / product change (new payment method, new geography)</td></tr>
+</table>
+
+<div class="warn"><strong>Do not auto-retrain on rule 3 alone (PSI drift).</strong> Drift can be a benign distribution shift; retraining on it can amplify the drift into the model. Rule 1 + rule 3 together is the real trigger - see <em>Avoiding feedback rot</em> below.</div>
+
+<h3 class="sub">7.2 The five-step self-improvement loop</h3>
+
+<div class="step-grid">
+<div class="step"><div class="n">1</div><div><h4>Log every mistake</h4><p>For every transaction the model scored, persist <code class="inline">(transaction_id, y_pred_proba, y_pred_class, tier, y_true_label, label_arrival_time)</code> the moment the true label resolves (typically T+7 to T+30 from a chargeback / dispute / SOC verdict).</p></div></div>
+
+<div class="step"><div class="n">2</div><div><h4>Classify the mistake</h4><p>Every false positive and false negative is tagged with a root cause: <code class="inline">data_drift</code> (input distribution moved), <code class="inline">model_decay</code> (input stable, scores stale), <code class="inline">concept_drift</code> (fraudsters using a new pattern not in training), or <code class="inline">noise</code> (residual aleatoric error). This is the same diagnostic an LLM agent runs when grading its own outputs.</p></div></div>
+
+<div class="step"><div class="n">3</div><div><h4>Curate the next training set</h4><p>Build the new training set as <strong>existing-train + last-90-days</strong> with a 2x weight on rows tagged <code class="inline">concept_drift</code> (the model has not learned them yet) and 1.5x weight on rows tagged <code class="inline">model_decay</code> (the model used to know them, needs reminding). Pure-noise rows get default weight.</p></div></div>
+
+<div class="step"><div class="n">4</div><div><h4>Retrain &amp; benchmark</h4><p>Refit the champion family on the new training set with the same hyperparameters as the current champion. Score the held-out last 14 days (which the new model has never seen) and compare <code class="inline">PR-AUC</code> + <code class="inline">Brier</code> head-to-head against the current champion.</p></div></div>
+
+<div class="step"><div class="n">5</div><div><h4>Promote only if it clears the gate</h4><p>The new model must beat the current champion by &gt; 1 pp PR-AUC on the held-out window AND not regress Brier by &gt; 0.02. Otherwise keep the current champion and surface the mismatch for human review. This shadow-mode gate is the equivalent of an LLM judge cross-checking before a self-update.</p></div></div>
+</div>
+
+<h3 class="sub">7.3 Avoiding feedback rot</h3>
+
+<p>The biggest failure mode of a self-learning pipeline is the model amplifying its own errors. Three guardrails:</p>
+
+<ul>
+<li><strong>Always train on a mixture, never on corrections alone.</strong> Concept-drift rows are <em>weighted higher</em>, not used in isolation - otherwise the new model overfits to last week.</li>
+<li><strong>Always benchmark on a held-out window the new model never trained on.</strong> Use the last 14 days as a strict shadow set; the gate at step 5 above is unforgiving by design.</li>
+<li><strong>Never auto-promote on drift signals alone.</strong> Rule 3 (PSI) is necessary but not sufficient. Demand corroborating evidence from rule 1 (PR-AUC) before triggering an off-cadence retrain.</li>
+</ul>
+
+<h3 class="sub">7.4 Run the retraining loop</h3>
+
+<div class="code"><span class="prompt">$ </span>python pipeline/retrain.py \
+    --since <span class="num">2026-04-12</span> \
+    --weight-concept-drift <span class="num">2.0</span> \
+    --weight-model-decay <span class="num">1.5</span> \
+    --holdout-days <span class="num">14</span> \
+    --gate-pr-auc-pp <span class="num">1.0</span> \
+    --gate-brier-tol <span class="num">0.02</span></div>
+
+<p>If the new candidate clears the gate, it is written to <code class="inline">models/champion_YYYY-MM-DD.joblib</code> and the symlink <code class="inline">models/champion_latest.joblib</code> is updated. The API picks the new champion up on the next process restart.</p>
+</div>
+</section>
+
+<section class="block" id="s8">
+<div class="head"><span class="num">08</span><h2>Troubleshooting</h2></div>
+<div class="body">
+
+<table class="std">
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td><code class="inline">ModuleNotFoundError: duckdb</code></td><td>Virtual env not activated</td><td>Re-run the activation command for your OS (see 2.2).</td></tr>
+<tr><td>PowerShell blocks <code class="inline">Activate.ps1</code></td><td>Execution policy too strict</td><td><code class="inline">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> (once, as Administrator).</td></tr>
+<tr><td><code class="inline">FileNotFoundError: fraud_dwh.duckdb</code></td><td>Pipeline never ran</td><td><code class="inline">python run_pipeline.py</code> once to seed the warehouse.</td></tr>
+<tr><td>Streamlit shows "no monitor data"</td><td>Daily pipeline hasn't run yet</td><td>Expected on first install. Run <code class="inline">python pipeline/run_daily.py</code> at least once.</td></tr>
+<tr><td>FastAPI returns 422 on <code class="inline">/predict_one</code></td><td>Request body missing required fields</td><td>Check <code class="inline">http://127.0.0.1:8000/docs</code> for the exact schema.</td></tr>
+<tr><td>"Champion model not found"</td><td>M3 has not produced an artifact</td><td>Re-run <code class="inline">python notebooks/03_model.py</code> end-to-end.</td></tr>
+<tr><td>Out of memory on M1 EDA</td><td>Reading all 100k rows into pandas at once</td><td>Already handled - DuckDB streams. Confirm you are using <code class="inline">notebooks/01_eda.py</code> (not an older copy).</td></tr>
+</table>
+
+<h3 class="sub">Where to find logs</h3>
+<ul>
+<li><strong>Pipeline stdout</strong>: each stage prints to the console. Pipe to a file: <code class="inline">python pipeline/run_daily.py 2&gt;&amp;1 | tee logs/daily.log</code>.</li>
+<li><strong>FastAPI access log</strong>: <code class="inline">uvicorn</code> writes to stdout by default; redirect with <code class="inline">--access-log</code> or use the systemd journal in production.</li>
+<li><strong>Streamlit log</strong>: <code class="inline">.streamlit/logs/</code> (created on first run).</li>
+</ul>
+
+<h3 class="sub">How to escalate</h3>
+<p>If a fix is not in the table above, opening an issue on the repository is the right escalation path. Include: OS + Python version, full error traceback, and the exact command that triggered it.</p>
+</div>
+</section>
+
+<section class="block" id="s9">
+<div class="head"><span class="num">09</span><h2>Production demo direction (Phase 2)</h2></div>
+<div class="body">
+
+<p class="lead">The current release lays out the architecture and the SOPs. The follow-up demo wires the three pipelines into a daily cron so the whole stack proves itself end-to-end, the way a production team would actually run it. This section captures the plan so a reader can see the direction without having to read the implementation notes.</p>
+
+<h3 class="sub">10.1 The three pipelines</h3>
+
+<table class="std">
+<tr><th>Pipeline</th><th>Trigger</th><th>Inputs</th><th>Outputs</th></tr>
+<tr><td><strong>P1. Training</strong> (one-shot)</td><td>Manual or scheduled monthly</td><td>Historical labelled transactions</td><td><code class="inline">models/champion_*.joblib</code>, <code class="inline">m3/m4_meta.json</code>, EDA + evaluation PNGs</td></tr>
+<tr><td><strong>P2. Daily ETL + Predict + Monitor</strong></td><td>Cron <code class="inline">10:00</code> daily</td><td>Today's transactions (real or synthetic for the demo)</td><td><code class="inline">pred_today_YYYY-MM-DD.parquet</code>, <code class="inline">monitor_daily</code> row, refreshed Streamlit dashboard</td></tr>
+<tr><td><strong>P3. Evaluate + Retrain</strong></td><td>Cron <code class="inline">10:30</code> daily (eval); refit Sundays + on alert</td><td>The last 30 days of <code class="inline">(proba, y_true)</code> pairs + the original training set</td><td>Candidate model + benchmark table + promote-or-reject decision (gate = PR-AUC + 1 pp, Brier no regress)</td></tr>
+</table>
+
+<h3 class="sub">10.2 Synthetic data strategy (for the demo)</h3>
+
+<p>The demo cron does not depend on a live fraud feed. A small generator at <code class="inline">pipeline/00_generate_synthetic_batch.py</code> ships a daily CSV that mirrors the M1 schema and rotates through three regimes so the model's PR-AUC visibly moves:</p>
+
+<table class="std">
+<tr><th>Day-of-week</th><th>Regime</th><th>What it does to the data</th><th>Expected dashboard reaction</th></tr>
+<tr><td>Mon, Tue</td><td>Baseline</td><td>50/50 class balance, no injected signal - matches training distribution.</td><td>PR-AUC sits at the dataset floor (~0.51). Tier mix matches the static deck.</td></tr>
+<tr><td>Wed, Thu, Fri</td><td>Drift + signal</td><td>Fraud rate bumped to 60%; fraud rows cluster on <code class="inline">ua_os = Other</code> + <code class="inline">payment_method = debit card</code> to create a real main-effect.</td><td>PR-AUC lifts toward ~0.55. Cramer's V on <code class="inline">ua_os</code> + <code class="inline">payment_method</code> crosses 0.05. Alert rule 1 may fire on the upswing.</td></tr>
+<tr><td>Sat, Sun</td><td>Revert</td><td>Drift turned off. Class balance returns to 50/50.</td><td>PR-AUC slides back. Calibration check (G) shows the score lagging reality, which is the trigger for the retrain cron.</td></tr>
+</table>
+
+<p>The rotation is enough to demonstrate the full feedback loop on a one-week timeline: <em>data drifts -> model picks up signal -> retrain pipeline promotes a new candidate -> next-cycle dashboard reflects the change</em>. Once the demo is replaced with a real feed, the rotation is removed and the generator is deleted.</p>
+
+<div class="warn"><strong>Why not pure realistic (~5% fraud) for the demo:</strong> the current champion was trained on 50/50 balanced data, so serving a 5% stream straight to it produces miscalibrated probabilities. That tells a calibration story, not a self-improvement story. The rotation above keeps the demo focused on what the retrain loop actually does.</div>
+
+<h3 class="sub">10.3 Cron skeleton</h3>
+
+<div class="os-grid">
+<div class="os-card">
+<header class="win">Windows Task Scheduler</header>
+<div class="code"><span class="cmt"># schedule/task_scheduler_windows.txt</span>
+schtasks /Create /SC DAILY /TN <span class="str">"FraudDetectionDaily"</span> ^
+  /TR <span class="str">"powershell -File C:\path\to\repo\schedule\run_daily.ps1"</span> ^
+  /ST <span class="num">10:00</span> /F
+
+schtasks /Create /SC DAILY /TN <span class="str">"FraudDetectionEval"</span> ^
+  /TR <span class="str">"powershell -File C:\path\to\repo\schedule\run_eval.ps1"</span> ^
+  /ST <span class="num">10:30</span> /F</div>
+</div>
+<div class="os-card">
+<header class="unix">cron (Linux / macOS)</header>
+<div class="code"><span class="cmt"># schedule/cron_linux.sh - install with `crontab -e`</span>
+0  10 * * * cd /path/to/repo && \
+  .venv/bin/python pipeline/00_generate_synthetic_batch.py && \
+  .venv/bin/python pipeline/run_daily.py
+30 10 * * * cd /path/to/repo && \
+  .venv/bin/python pipeline/retrain.py --mode evaluate
+0  04 * * 0 cd /path/to/repo && \
+  .venv/bin/python pipeline/retrain.py --mode refit</div>
+</div>
+</div>
+
+<h3 class="sub">10.4 Acceptance test (TDD-style)</h3>
+
+<p>Phase 2 ships when the following pass on a clean clone:</p>
+
+<ul>
+<li><strong>Day-0 bootstrap:</strong> <code class="inline">git clone</code> + <code class="inline">pip install -r requirements.txt</code> + <code class="inline">python run_pipeline.py</code> produces the champion + first <code class="inline">monitor_daily</code> row without error.</li>
+<li><strong>Day-1 cron tick:</strong> <code class="inline">pipeline/run_daily.py</code> generates today's synthetic batch, scores it, writes <code class="inline">pred_today_*</code> + a new <code class="inline">monitor_daily</code> row.</li>
+<li><strong>Day-3 trigger:</strong> rotation enters drift regime; PR-AUC monitor moves > 3 pp; alert payload lands in <code class="inline">reports/alerts/</code>.</li>
+<li><strong>Day-7 retrain:</strong> retrain cron produces a candidate; gate passes; new champion is symlinked into <code class="inline">models/champion_latest.joblib</code>.</li>
+<li><strong>Day-8 reflection:</strong> Streamlit dashboard's <em>"J. Is the model still working over time?"</em> chart shows the dip + recovery; presentation HTML's monitor section auto-refreshes.</li>
+</ul>
+
+<p>The acceptance test is the contract: anyone who clones the repo and lets the cron run for one week sees the same chart pattern. That is the proof the pipeline is production-shaped rather than theoretical.</p>
+</div>
+</section>
+
+<section class="block" id="s10">
+<div class="head"><span class="num">10</span><h2>Project Package</h2></div>
+<div class="body">
+
+<p class="lead">Everything below ships in the zip and is committed to the GitHub repository.</p>
+
+<table class="std">
+<tr><th>Folder / file</th><th>Purpose</th></tr>
+<tr><td><code class="inline">notebooks/01_eda.py</code> ... <code class="inline">05_deliver.py</code></td><td>M1 through M5 source - jupytext-compatible Python scripts</td></tr>
+<tr><td><code class="inline">fraud_analysis.ipynb</code></td><td>Combined executed notebook (M1-M5 in one file)</td></tr>
+<tr><td><code class="inline">output/.../fraud_analysis_full.html</code></td><td>Rendered notebook <em>with</em> code</td></tr>
+<tr><td><code class="inline">output/.../fraud_analysis_no_code.html</code></td><td>Rendered notebook <em>without</em> code (reading flow only)</td></tr>
+<tr><td><code class="inline">output/.../presentation_latest.html</code></td><td>Findings + approach overview - the stakeholder one-pager</td></tr>
+<tr><td><code class="inline">output/.../guide_latest.html</code></td><td>This guide</td></tr>
+<tr><td><code class="inline">src/</code></td><td>Shared helpers (features, triage, paths, viz, io_utils)</td></tr>
+<tr><td><code class="inline">pipeline/</code></td><td>Daily orchestration + Streamlit dashboard</td></tr>
+<tr><td><code class="inline">models/champion_*.joblib</code></td><td>Production champion + LR baseline</td></tr>
+<tr><td><code class="inline">data/raw/</code></td><td>Input CSVs - customers, merchants, transactions</td></tr>
+<tr><td><code class="inline">data/warehouse/fraud_dwh.duckdb</code></td><td>Single-file DuckDB warehouse - SQL-queryable</td></tr>
+<tr><td><code class="inline">reports/</code></td><td>21 EDA PNGs + meta JSON + monitor CSVs</td></tr>
+<tr><td><code class="inline">api.py</code> / <code class="inline">predict.py</code> / <code class="inline">run_pipeline.py</code></td><td>HTTP / CLI / orchestrator entry points</td></tr>
+<tr><td><code class="inline">docs/</code></td><td>Design notes, deploy guides, disclaimers</td></tr>
+<tr><td><code class="inline">requirements.txt</code></td><td>Pinned dependencies</td></tr>
+</table>
+
+<h3 class="sub">Reproduce the full project from a clean clone</h3>
+<div class="code"><span class="prompt">$ </span>git clone https://github.com/loctu0402/fintech-bank-fraud-detection.git
+<span class="prompt">$ </span>cd fintech-bank-fraud-detection
+<span class="prompt">$ </span>python -m venv .venv && source .venv/bin/activate    <span class="cmt"># Win: .venv\Scripts\Activate.ps1</span>
+<span class="prompt">$ </span>pip install -r requirements.txt
+<span class="prompt">$ </span>python run_pipeline.py                              <span class="cmt"># trains + reports</span>
+<span class="prompt">$ </span>python -m pipeline.dashboard.presentation.build     <span class="cmt"># rebuild presentation HTML</span>
+<span class="prompt">$ </span>streamlit run pipeline/dashboard/streamlit/app.py   <span class="cmt"># live monitoring</span></div>
+
+<p>End-to-end runtime on a 4-core / 8 GB machine: ~12 minutes for the full pipeline.</p>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+Fintech Bank Fraud Detection - Setup &amp; Operations Guide - Last updated 2026-05-12
+</footer>
+
+</body>
+</html>

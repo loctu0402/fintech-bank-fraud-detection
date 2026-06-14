@@ -1,0 +1,11 @@
+,feature,group,n,fraud_rate_pct,ci_low,ci_high,ci_overlaps_baseline
+5,payment_method,bank transfer,33182,49.798,49.26,50.336,True
+4,payment_method,credit card,33358,50.063,49.526,50.6,True
+6,payment_method,debit card,33460,50.472,49.936,51.008,True
+7,transaction_device,desktop,33462,50.317,49.781,50.853,True
+8,transaction_device,mobile,33274,49.871,49.334,50.408,True
+9,transaction_device,tablet,33264,50.147,49.61,50.685,True
+3,transaction_type,deposit,24879,50.428,49.807,51.049,True
+1,transaction_type,purchase,25012,50.08,49.46,50.7,True
+0,transaction_type,transfer,25066,50.307,49.688,50.926,True
+2,transaction_type,withdrawal,25043,49.635,49.015,50.254,True

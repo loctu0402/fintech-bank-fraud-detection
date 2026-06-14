@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Regenerable big artifacts (rebuilt by `python run_pipeline.py`)
+data/warehouse/*.duckdb
+data/warehouse/*.duckdb.wal
+data/warehouse/*.parquet
+data/deploy_sample/ml_today_raw_*.parquet
+data/deploy_sample/ml_today_raw_latest.parquet
+data/deploy_sample/transactions_TODAY.csv
+reports/pred_today_*.parquet
+reports/pred_today_latest.parquet
+reports/monitor_daily_*.csv
+reports/monitor_daily_latest.csv
+reports/preds_smoke.csv
+# Dashboard HTML is generated under output/dashboard/ (regenerable)
+
+# Build scratch (working files)
+.build_tmp/
+*.bak
+_edit_ipynb*.py
+_check_diffs.py
+_diffs_dump.txt
+_restructure_*.py
+_rewrite_ipynb.py
+_vn_to_en.py
+_vn_cleanup.py
+_add_disclaimers.py
+_unicode_sweep.py
+_convert_docdumps_to_md.py
+_regen_*.py
+
+# Generated HTML at project root is regenerable - committed copies live in output/
+fraud_analysis*.html
+!output/fraud_analysis*.html
+!output/presentation_latest.html
+!output/guide_latest.html
+
+# Logs
+logs/
+*.log
+
+# Editor / OS scratch
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

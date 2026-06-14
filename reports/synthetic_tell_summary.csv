@@ -1,0 +1,14 @@
+feature,n_groups,n_min_group,fraud_rate_min,fraud_rate_max,spread_pp,p_value,cramers_v,verdict
+ip_octet2,47146,1,0.0,100.0,100.0,0.4695,0.68679,large
+ip_octet1,222,360,42.14,57.38,15.24,0.6645,0.04599,NEGLIGIBLE
+demo_state,44,445,46.6,54.4,7.8,0.1373,0.0343,NEGLIGIBLE
+merchant_category,6,3304,49.24,51.0,1.77,0.5314,0.01284,NEGLIGIBLE
+ua_browser,10,32,46.88,51.62,4.74,0.1569,0.01146,NEGLIGIBLE
+business_case,8,2,49.72,100.0,50.28,0.1881,0.01,NEGLIGIBLE
+ua_os,6,37,49.66,51.35,1.69,0.198,0.00855,NEGLIGIBLE
+transaction_type,4,24879,49.63,50.43,0.79,0.2995,0.00606,NEGLIGIBLE
+payment_method,3,33182,49.8,50.47,0.67,0.2147,0.00555,NEGLIGIBLE
+transaction_device,3,33264,49.87,50.32,0.45,0.5086,0.00368,NEGLIGIBLE
+demo_sex,2,18870,50.06,50.22,0.16,0.7446,0.00153,NEGLIGIBLE
+ua_is_mobile_or_tablet,2,26071,50.02,50.15,0.13,0.7274,0.0011,NEGLIGIBLE
+has_demographics,2,45207,50.1,50.13,0.03,0.9254,0.0003,NEGLIGIBLE
